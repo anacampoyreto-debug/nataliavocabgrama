@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connecting Cultures · Ultimate Exam Trainer</title>
+<style>
+:root{
+  --bg:#0f172a;--card:#172033;--card2:#1e293b;--text:#f8fafc;--muted:#cbd5e1;--accent:#f97316;--accent2:#22c55e;--bad:#ef4444;--warn:#facc15;--blue:#38bdf8;--purple:#a78bfa;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at top,#26324d 0,#0f172a 45%,#020617 100%);color:var(--text);line-height:1.45}
+header{padding:26px 18px;text-align:center;background:linear-gradient(135deg,#f97316,#dc2626,#7c3aed);box-shadow:0 8px 30px #0006;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:clamp(1.6rem,4vw,3rem);letter-spacing:.4px}.subtitle{margin:8px auto 0;max-width:900px;color:#fffde7;font-weight:700}
+.wrap{max-width:1220px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(180deg,#1e293bcc,#111827ee);border:1px solid #ffffff16;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0005}.mini{padding:14px;border-radius:18px;background:#0f172acc;border:1px solid #ffffff16}.stat h2{margin:0;font-size:2rem}.stat p{margin:4px 0;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}button,.btn{border:0;border-radius:14px;padding:12px 16px;margin:6px 4px;background:var(--accent);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #0003;transition:.15s;display:inline-block;text-decoration:none}button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary{background:#334155}button.green{background:#16a34a}button.blue{background:#0284c7}button.purple{background:#7c3aed}button.red{background:#dc2626}button.yellow{background:#ca8a04}.section{display:none}.section.active{display:block}.title{font-size:1.8rem;color:var(--warn);margin:6px 0 10px}.question{font-size:1.12rem;font-weight:800;margin:12px 0}.text-box{background:#f8fafc;color:#111827;border-radius:18px;padding:18px;margin:12px 0;border-left:8px solid var(--accent);white-space:pre-wrap}.feedback{padding:12px;border-radius:14px;margin-top:10px;font-weight:800}.ok{background:#052e16;color:#86efac;border:1px solid #22c55e66}.ko{background:#450a0a;color:#fecaca;border:1px solid #ef444466}.info{background:#082f49;color:#bae6fd;border:1px solid #38bdf866}.warn{background:#422006;color:#fef08a;border:1px solid #facc1566}.option{display:block;width:100%;text-align:left;margin:8px 0;background:#334155}.option.correctFlash{background:#16a34a}.option.wrongFlash{background:#dc2626}input,textarea,select{width:100%;padding:12px;border-radius:14px;border:1px solid #ffffff20;background:#020617;color:white;margin:8px 0;font-size:1rem}textarea{min-height:170px}.progress{height:20px;border-radius:999px;background:#334155;overflow:hidden}.bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:.3s}.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#334155;margin:3px;color:#e2e8f0;font-size:.9rem}.small{font-size:.92rem;color:var(--muted)}.examHeader{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.timer{font-size:1.4rem;color:#fef08a;font-weight:900}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}header{position:relative}.wrap{padding:10px}}
+.badge{background:#111827;border:1px solid #ffffff20;border-radius:16px;padding:10px;margin:6px;display:inline-block}.locked{opacity:.7}.kbd{font-family:monospace;background:#020617;border:1px solid #475569;padding:2px 6px;border-radius:6px}.rubric td,.rubric th{border:1px solid #475569;padding:8px}.rubric{border-collapse:collapse;width:100%;background:#0f172a}.highlight{color:#facc15;font-weight:900}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 Connecting Cultures · Ultimate Exam Trainer</h1>
+  <div class="subtitle">Entrenamiento total para Natalia: reading + vocabulary + passive + reported speech + adjectives + writing + fake listening + 20 exámenes.</div>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <div class="mini stat"><h2 id="score">0</h2><p>Points</p></div>
+    <div class="mini stat"><h2 id="streak">0</h2><p>Streak</p></div>
+    <div class="mini stat"><h2 id="level">Starter</h2><p>Level</p></div>
+    <div class="mini stat"><h2 id="accuracy">0%</h2><p>Accuracy</p></div>
+  </div>
+  <div class="card">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <nav>
+      <button onclick="show('home')">🏠 Home</button>
+      <button onclick="show('reading')">📖 Reading Master</button>
+      <button onclick="show('vocab')">🧩 Word Skills</button>
+      <button onclick="show('passive')">⚡ Passive</button>
+      <button onclick="show('reported')">🔁 Reported Speech</button>
+      <button onclick="show('adjectives')">🎨 Adjectives</button>
+      <button onclick="show('writing')">✍️ Writing</button>
+      <button onclick="show('listening')">🎧 Fake Listening</button>
+      <button onclick="show('exams')">🧪 20 Exams</button>
+      <button class="red" onclick="resetAll()">🗑️ Reset</button>
+    </nav>
+  </div>
+
+  <section id="home" class="section active card">
+    <h2 class="title">🎯 Plan de ataque</h2>
+    <p>Esta miniweb está hecha para practicar como examen real, no para leer teoría pasivamente.</p>
+    <div class="grid">
+      <div class="mini"><b>1. Reading Master</b><br><span class="small">Textos estilo libro con comprensión, vocabulario en contexto e inferencias.</span></div>
+      <div class="mini"><b>2. Word Skills</b><br><span class="small">way, phrasal verbs, culture vocabulary, opposites, gap fill.</span></div>
+      <div class="mini"><b>3. Grammar</b><br><span class="small">Passive voice, reported speech y adjective order con feedback.</span></div>
+      <div class="mini"><b>4. Exam Mode</b><br><span class="small">20 simulacros cerrados de 40 preguntas.</span></div>
+    </div>
+    <div class="feedback warn">Modo recomendado: 30 min Word Skills + 30 min Passive + 1 examen + revisar errores. Repetir.</div>
+    <button class="green" onclick="show('exams');startExam(0)">🔥 Empezar Examen 1</button>
+  </section>
+
+  <section id="reading" class="section card">
+    <h2 class="title">📖 Reading Master · Comprensión tipo examen</h2>
+    <div class="examHeader"><button class="blue" onclick="loadReading()">Nuevo reading</button><span class="pill" id="readingNum"></span></div>
+    <div id="readingText" class="text-box"></div>
+    <div id="readingQ"></div>
+    <div id="readingFeedback"></div>
+  </section>
+
+  <section id="vocab" class="section card">
+    <h2 class="title">🧩 Word Skills Master · Más de 100 microejercicios</h2>
+    <div class="grid">
+      <button onclick="startDrill('vocabMC')">Meaning / Translation</button>
+      <button onclick="startDrill('gap')">Complete sentences</button>
+      <button onclick="startDrill('way')">Expressions with WAY</button>
+      <button onclick="startDrill('phrasal')">Phrasal verbs</button>
+      <button onclick="startDrill('opposites')">Opposites from text</button>
+      <button onclick="startDrill('mixedVocab')" class="green">Mixed Vocabulary Exam</button>
+    </div>
+    <div id="drillBox" class="mini"></div>
+  </section>
+
+  <section id="passive" class="section card">
+    <h2 class="title">⚡ Passive Voice Master</h2>
+    <p class="small">Fórmula clave: <span class="kbd">subject + be + past participle</span>. Ojo con singular/plural y tiempos.</p>
+    <div class="grid">
+      <button onclick="startDrill('passiveChoose')">Choose passive</button>
+      <button onclick="startDrill('passiveGap')">Complete passive</button>
+      <button onclick="startDrill('passiveTransform')">Active → Passive</button>
+      <button onclick="startDrill('passiveError')">Error detector</button>
+      <button class="green" onclick="startDrill('passiveMixed')">Passive Exam</button>
+    </div>
+    <div id="passiveBox" class="mini"></div>
+  </section>
+
+  <section id="reported" class="section card">
+    <h2 class="title">🔁 Reported Speech Camp</h2>
+    <div class="text-box">Cambios básicos:
+Present simple → Past simple
+Present continuous → Past continuous
+Present perfect → Past perfect
+Will → Would
+Can → Could
+Must / have to → Had to
+I / my / me → he/she / his/her / him/her</div>
+    <div class="grid">
+      <button onclick="startDrill('reportedChoose')">Choose answer</button>
+      <button onclick="startDrill('reportedTransform')">Transform statements</button>
+      <button onclick="startDrill('reportedError')">Error detector</button>
+      <button class="green" onclick="startDrill('reportedMixed')">Reported Exam</button>
+    </div>
+    <div id="reportedBox" class="mini"></div>
+  </section>
+
+  <section id="adjectives" class="section card">
+    <h2 class="title">🎨 Order of Adjectives Camp</h2>
+    <div class="text-box">Orden útil para examen:
+Opinion → Size → Age → Shape → Colour → Origin → Material → Noun
+Ejemplo: a beautiful large old red Spanish silk dress</div>
+    <div class="grid">
+      <button onclick="startDrill('adjChoose')">Choose correct order</button>
+      <button onclick="startDrill('adjReorder')">Reorder words</button>
+      <button onclick="startDrill('adjError')">Error detector</button>
+      <button class="green" onclick="startDrill('adjMixed')">Adjectives Exam</button>
+    </div>
+    <div id="adjBox" class="mini"></div>
+  </section>
+
+  <section id="writing" class="section card">
+    <h2 class="title">✍️ Writing Builder · Cultural Diversity</h2>
+    <div class="two">
+      <div class="mini">
+        <h3>Frases modelo</h3>
+        <button onclick="addWriting('Nowadays, cultural diversity is very important because it helps people understand different traditions. ')">Intro 1</button>
+        <button onclick="addWriting('In my opinion, we should respect all cultures and protect endangered languages. ')">Opinion</button>
+        <button onclick="addWriting('First of all, traditions are part of our heritage. ')">Body 1</button>
+        <button onclick="addWriting('For example, many indigenous communities keep their culture alive through music, food and stories. ')">Example</button>
+        <button onclick="addWriting('However, some languages are disappearing because young people do not use them every day. ')">Contrast</button>
+        <button onclick="addWriting('To sum up, cultural diversity makes the world richer and more interesting. ')">Conclusion</button>
+        <h3>Temas posibles</h3>
+        <button class="secondary" onclick="setPrompt('Describe a cultural place that has special significance.')">Cultural place</button>
+        <button class="secondary" onclick="setPrompt('Why is it important to protect endangered languages?')">Endangered languages</button>
+        <button class="secondary" onclick="setPrompt('Write about traditions in your country.')">Traditions</button>
+        <button class="secondary" onclick="setPrompt('Do you think cultural diversity is positive? Give your opinion.')">Opinion</button>
+      </div>
+      <div class="mini">
+        <h3 id="writingPrompt">Choose a writing prompt.</h3>
+        <textarea id="writingArea" placeholder="Write 120-150 words here..."></textarea>
+        <button class="green" onclick="checkWriting()">Check writing</button>
+        <button class="yellow" onclick="clearWriting()">Clear</button>
+        <div id="writingFeedback"></div>
+      </div>
+    </div>
+    <h3>Rubric</h3>
+    <table class="rubric"><tr><th>Item</th><th>Goal</th></tr><tr><td>Organisation</td><td>Introduction + body + conclusion</td></tr><tr><td>Vocabulary</td><td>culture, heritage, traditions, indigenous, language, respect</td></tr><tr><td>Grammar</td><td>at least 2 passive sentences</td></tr><tr><td>Connectors</td><td>First of all, also, however, for example, to sum up</td></tr></table>
+  </section>
+
+  <section id="listening" class="section card">
+    <h2 class="title">🎧 Fake Listening · Practical Audio-Style Training</h2>
+    <p class="small">Pulsa SPEAK si el navegador lo permite. Si no, lee el texto una vez como si fuera audio y responde.</p>
+    <button class="blue" onclick="loadListening()">New listening</button><button onclick="speakCurrent()">🔊 SPEAK</button>
+    <div id="listenScript" class="text-box"></div>
+    <div id="listenQ"></div><div id="listenFeedback"></div>
+  </section>
+
+  <section id="exams" class="section card">
+    <h2 class="title">🧪 20 Closed Exams · 40 Questions Each</h2>
+    <div id="examButtons" class="grid"></div>
+    <div id="examPanel" class="mini" style="display:none">
+      <div class="examHeader"><span class="pill" id="examTitle"></span><span class="timer" id="timer">00:00</span><span class="pill" id="examProgress"></span></div>
+      <div id="examText" class="text-box" style="display:none"></div>
+      <div id="examQuestion" class="question"></div>
+      <div id="examOptions"></div>
+      <div id="examFeedback"></div>
+      <button class="blue" onclick="nextExamQ()">Next</button>
+      <button class="red" onclick="finishExam()">Finish</button>
+    </div>
+  </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let state=JSON.parse(localStorage.getItem('cc_state')||'{"score":0,"streak":0,"attempts":0,"correct":0,"done":0,"errors":[]}');
+function save(){localStorage.setItem('cc_state',JSON.stringify(state));updateStats()}
+function updateStats(){ $('score').textContent=state.score; $('streak').textContent=state.streak; const acc=state.attempts?Math.round(state.correct/state.attempts*100):0; $('accuracy').textContent=acc+'%'; $('bar').style.width=Math.min(100,state.done%101)+'%'; let lvl='Starter'; if(state.score>500)lvl='B1 Fighter'; if(state.score>1500)lvl='Exam Ready'; if(state.score>3000)lvl='10 Hunter'; if(state.score>6000)lvl='Cultural Master'; $('level').textContent=lvl;}
+function resetAll(){if(confirm('Reset all points and errors?')){state={score:0,streak:0,attempts:0,correct:0,done:0,errors:[]};save();location.reload()}}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function mark(ok,explain,container='drillFeedback'){state.attempts++; state.done++; if(ok){state.correct++;state.streak++;state.score+=10; $(container).className='feedback ok'; $(container).innerHTML='✅ Correct! '+explain;}else{state.streak=0;state.errors.push(explain); $(container).className='feedback ko'; $(container).innerHTML='❌ Not yet. '+explain;} save();}
+function norm(s){return (s||'').toLowerCase().replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim()}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+const cultureWords=[
+ ['heritage','patrimonio cultural','Our language is part of our heritage.'],['prejudice','prejuicio','We must fight prejudice.'],['endangered language','lengua en peligro','Quechua is not just an endangered language.'],['indigenous','indígena','Indigenous communities protect their traditions.'],['ancestors','antepasados','Ancestors passed stories to children.'],['customs','costumbres','Every culture has special customs.'],['traditions','tradiciones','Traditions are celebrated every year.'],['slavery','esclavitud','Slavery affected many communities.'],['tribe','tribu','The tribe lives near the river.'],['stereotype','estereotipo','A stereotype is often unfair.'],['local culture','cultura local','Local culture is shown in food and music.'],['multicultural','multicultural','London is a multicultural city.'],['throughout','por todo / durante todo','Music is heard throughout the city.'],['way before','mucho antes','The language existed way before colonisation.'],['get across','transmitir / comunicar','She wants to get her message across.'],['get ahead','progresar','Education helps people get ahead.'],['get away','escaparse / desconectar','People go to nature to get away.'],['put off','posponer','The ceremony was put off.'],['turn down','rechazar / bajar','He turned down the invitation.'],['put aside','ahorrar / apartar','She put money aside for a trip.'],['put away','guardar','Put your clothes away.'],['on the way out','en desaparición','Some customs are on the way out.'],['all the way','todo el camino','They walked all the way to the museum.'],['go out of your way','hacer un esfuerzo especial','She went out of her way to help.'],['have it both ways','querer las dos cosas','You cannot have it both ways.'],['get in the way','estorbar','Noise can get in the way of learning.'],['pay their own way','pagarse lo suyo','Students pay their own way.'],['proud','orgulloso','She is proud of her language.'],['agree','estar de acuerdo','I agree with the writer.'],['few','pocos','Few people still speak it.'],['minor','menor','It was a minor problem.'],['short walk','paseo corto','It is a short walk from the station.'],['festival','festival','The festival is celebrated in June.'],['ceremony','ceremonia','A ceremony was held yesterday.'],['monument','monumento','The monument is visited by tourists.'],['tourists','turistas','Tourists learn about local culture.'],['preserve','preservar','We must preserve traditions.'],['protect','proteger','Languages should be protected.'],['colonise','colonizar','The region was colonised centuries ago.'],['roots','raíces','Mandala art has ancient roots.'],['spiritual','espiritual','The design has spiritual meaning.'],['temporary','temporal','The artwork is temporary.'],['authentic','auténtico','They prepared authentic food.']
+];
+const readingTexts=[
+{title:'The Quechua Singer',text:`Maya is a young singer from Peru. When she was a child, her grandmother spoke Quechua at home, but Maya answered in Spanish because she thought Quechua was not useful. Years later, she discovered that many young people were ashamed of speaking indigenous languages. She decided to write songs in Quechua and post them online. At first, only a few people listened, but her music was soon shared throughout South America. Today, Maya says that a language is not only a tool for communication; it is also heritage, memory and identity. She wants to get her message across: endangered languages should be protected before they disappear.`,qs:[['Why did Maya answer in Spanish as a child?',['Because she thought Quechua was not useful','Because she did not know Spanish','Because her grandmother forced her'],0,'The text says she thought Quechua was not useful.'],['What does Maya want to protect?',['Modern songs','Endangered languages','Tourist places'],1,'She says endangered languages should be protected.'],['Find the word meaning “por todo”.',['throughout','ashamed','identity'],0,'Throughout = por todo / durante todo.'],['What is the main message?',['Languages are part of cultural identity','Spanish is more important','Music is only entertainment'],0,'The text connects language with heritage, memory and identity.']]},
+{title:'Aboriginal Walking Trails',text:`In Australia, some Aboriginal communities organise walking trails for visitors. These trails are not just tourist activities. They are used to teach people about ancestors, land, plants and traditional stories. Some walks are short, while others continue for several days. Before Europeans arrived, these routes were used by families to move safely through the land. Today, the walks are guided by Aboriginal people, who explain how nature, culture and identity are connected. Many visitors say that the experience changes their ideas about local culture.`,qs:[['What are the trails used for today?',['To sell souvenirs','To teach culture and history','To build cities'],1,'They teach about ancestors, land, plants and stories.'],['Which sentence is passive?',['The walks are guided by Aboriginal people','Visitors say that the experience changes them','Some walks continue for days'],0,'Are guided = passive voice.'],['What does “ancestors” mean?',['antepasados','turistas','plantas'],0,'Ancestors = antepasados.'],['Why are the trails important?',['They connect nature, culture and identity','They are only sport','They are modern roads'],0,'The text states that connection clearly.']]},
+{title:'Mandala Mania',text:`Since 2015, adult colouring books have become popular around the world. Many of them include mandalas. Some people think mandalas are only beautiful designs, but their history is much deeper. Sand mandalas were first produced by Buddhist monks in Tibet. They were created carefully because people believed that the designs could help them focus and find spiritual peace. After many hours of work, the mandalas were destroyed to show that everything in life is temporary. Today, mandalas are sold in shops, but their ancient meaning should not be forgotten.`,qs:[['Where were sand mandalas first produced?',['In Tibet','In Peru','In Spain'],0,'The text says Buddhist monks in Tibet.'],['Why were mandalas destroyed?',['To show life is temporary','Because they were ugly','To sell more books'],0,'They were destroyed to show everything is temporary.'],['Choose the passive sentence.',['Mandalas are sold in shops','People think mandalas are beautiful','Monks worked for hours'],0,'Are sold = passive.'],['What does spiritual mean?',['espiritual','caro','moderno'],0,'Spiritual = espiritual.']]},
+{title:'The Festival of Colours',text:`Every spring, a festival of colours is celebrated in a small town near the mountains. During the festival, people throw coloured powder, sing traditional songs and prepare authentic dishes. The celebration was started by local families more than a hundred years ago. However, in recent years, many tourists have arrived and some residents worry that the festival is becoming too commercial. The mayor says that tourism is positive, but the original customs must be respected.`,qs:[['What happens during the festival?',['People throw coloured powder','People build towers','People speak only English'],0,'The text mentions coloured powder, songs and dishes.'],['Who started the celebration?',['Local families','Foreign tourists','The mayor'],0,'It was started by local families.'],['What is the concern?',['It is becoming too commercial','Nobody visits it','It has disappeared'],0,'Residents worry about commercialisation.'],['Find a passive form.',['is celebrated','prepare','worry'],0,'Is celebrated = passive.']]},
+{title:'A Language at School',text:`In a region of Canada, a small indigenous language is now being taught at school. For many years, children were encouraged to speak only English, and the local language was used less and less. Some grandparents feared that it would disappear. Now, new lessons have been created by teachers and elders together. Students learn vocabulary, songs and traditional stories. The project is not perfect, but many families are proud because their heritage is being preserved.`,qs:[['What is being taught at school?',['An indigenous language','Only English','Maths in Spanish'],0,'A small indigenous language is taught.'],['Who created the lessons?',['Teachers and elders','Tourists','Only children'],0,'Teachers and elders together.'],['Why are families proud?',['Their heritage is being preserved','They earn money','They travel abroad'],0,'The text says heritage is being preserved.'],['What does elders mean here?',['older respected people','young students','foreign teachers'],0,'Elders means older/respected members.']]}
+];
+let readingIndex=0;
+function loadReading(){readingIndex=Math.floor(Math.random()*readingTexts.length);let r=readingTexts[readingIndex];$('readingNum').textContent=r.title;$('readingText').textContent=r.text;renderMC(r.qs,0,'readingQ','readingFeedback')}
+function renderMC(qs,i,box,fb){ if(i>=qs.length){$(box).innerHTML='<div class="feedback ok">Reading finished. Great work.</div>';return} let q=qs[i]; $(box).innerHTML=`<div class="question">${i+1}. ${q[0]}</div>`+q[1].map((o,j)=>`<button class="option" onclick="answerMC(${j},${q[2]},'${q[3].replace(/'/g,"\\'")}',()=>renderMC(window.currentQs,${i+1},'${box}','${fb}'),'${fb}')">${o}</button>`).join(''); window.currentQs=qs; $(fb).innerHTML='';}
+function answerMC(j,c,exp,next,fb){mark(j===c,exp,fb);setTimeout(next,650)}
+loadReading();
+const passiveTransforms=[
+ ['People speak Quechua in Peru.','quechua is spoken in peru'],['People celebrate traditions every year.','traditions are celebrated every year'],['Tourists visit the monument.','the monument is visited by tourists'],['Local families started the ceremony.','the ceremony was started by local families'],['They preserve indigenous languages.','indigenous languages are preserved'],['People prepared authentic dishes.','authentic dishes were prepared'],['Researchers study ancient customs.','ancient customs are studied by researchers'],['The community will protect the forest.','the forest will be protected by the community'],['They are making efforts to preserve Quechua.','efforts are being made to preserve quechua'],['They have created new lessons.','new lessons have been created']
+];
+const reported=[
+ ['Maya said, “I like traditional music.”','maya said that she liked traditional music'],['He said, “We protect our culture.”','he said that they protected their culture'],['Ana said, “I am learning Quechua.”','ana said that she was learning quechua'],['They said, “We have visited the monument.”','they said that they had visited the monument'],['The guide said, “The festival is important.”','the guide said that the festival was important'],['She said, “I can speak two languages.”','she said that she could speak two languages'],['He said, “I will write a song.”','he said that he would write a song'],['Maya said, “My grandmother speaks Quechua.”','maya said that her grandmother spoke quechua']
+];
+const adjItems=[
+ ['beautiful / traditional / Spanish / dress','beautiful traditional spanish dress'],['small / ancient / stone / monument','small ancient stone monument'],['interesting / local / cultural / festival','interesting local cultural festival'],['large / colourful / African / mask','large colourful african mask'],['old / wooden / traditional / house','old traditional wooden house'],['amazing / Peruvian / historical / site','amazing historical peruvian site']
+];
+function startDrill(type){ const target= type.startsWith('passive')?'passiveBox':type.startsWith('reported')?'reportedBox':type.startsWith('adj')?'adjBox':'drillBox'; let html='';
+ if(type==='vocabMC'||type==='mixedVocab'){let w=pick(cultureWords); let opts=shuffle([w[1],...shuffle(cultureWords.filter(x=>x[1]!==w[1]).slice(0,3).map(x=>x[1]))]); html=qHTML(`What does <span class="highlight">${w[0]}</span> mean?`,opts,opts.indexOf(w[1]),`${w[0]} = ${w[1]}. Example: ${w[2]}`,target,type)}
+ else if(type==='gap'){let w=pick(cultureWords); let sentence=w[2].replace(new RegExp(w[0],'i'),'________');let opts=shuffle([w[0],...shuffle(cultureWords.filter(x=>x[0]!==w[0]).slice(0,3).map(x=>x[0]))]); html=qHTML(`Complete: ${sentence}`,opts,opts.indexOf(w[0]),`Correct: ${w[2]}`,target,type)}
+ else if(type==='way'){const items=cultureWords.filter(x=>x[0].includes('way'));let w=pick(items); let opts=shuffle([w[1],...shuffle(cultureWords.filter(x=>x[1]!==w[1]).slice(0,3).map(x=>x[1]))]); html=qHTML(`Expression with WAY: <span class="highlight">${w[0]}</span>`,opts,opts.indexOf(w[1]),`${w[0]} = ${w[1]}.`,target,type)}
+ else if(type==='phrasal'){const items=cultureWords.filter(x=>['get across','get ahead','get away','put off','turn down','put aside','put away'].includes(x[0]));let w=pick(items); let opts=shuffle([w[1],...shuffle(cultureWords.filter(x=>x[1]!==w[1]).slice(0,3).map(x=>x[1]))]); html=qHTML(`Phrasal verb: <span class="highlight">${w[0]}</span>`,opts,opts.indexOf(w[1]),`${w[0]} = ${w[1]}.`,target,type)}
+ else if(type==='opposites'){let pairs=[['proud','ashamed'],['few','many'],['minor','major'],['agree','disagree'],['short','long'],['temporary','permanent']];let p=pick(pairs);let opts=shuffle([p[1],...shuffle(pairs.filter(x=>x[1]!==p[1]).map(x=>x[1])).slice(0,3)]);html=qHTML(`Opposite of <span class="highlight">${p[0]}</span>`,opts,opts.indexOf(p[1]),`Opposite: ${p[0]} ↔ ${p[1]}`,target,type)}
+ else if(type==='passiveChoose'||type==='passiveMixed'){let qs=[['Which sentence is passive?',['People celebrate festivals.','Festivals are celebrated.','People celebrated festivals.'],1,'Passive uses be + past participle.'],['Choose the correct passive.',['Languages is protected.','Languages are protected.','Languages protect.'],1,'Plural subject: languages are protected.'],['Which is active?',['The monument is visited.','The ceremony was started.','People visit the monument.'],2,'People visit = active.']];let q=pick(qs);html=qHTML(q[0],q[1],q[2],q[3],target,type)}
+ else if(type==='passiveGap'){let qs=[['Quechua _____ spoken in Peru.',['is','are','be','were'],0,'Quechua is singular: is spoken.'],['Traditions _____ celebrated every year.',['is','are','was','be'],1,'Traditions plural: are celebrated.'],['The ceremony _____ started by families.',['were','was','are','be'],1,'Ceremony singular past: was started.']];let q=pick(qs);html=qHTML(q[0],q[1],q[2],q[3],target,type)}
+ else if(type==='passiveTransform'){let p=pick(passiveTransforms);html=inputHTML(`Transform into passive: <br><b>${p[0]}</b>`,p[1],`Correct answer: ${p[1]}`,target,type)}
+ else if(type==='passiveError'){let qs=[['Languages is spoken in many countries.',['Languages are spoken in many countries.','Languages is spoke in many countries.','Languages spoken in many countries.'],0,'Languages is plural, so use are.'],['Efforts are been made to preserve Quechua.',['Efforts are being made to preserve Quechua.','Efforts is being made to preserve Quechua.','Efforts are make to preserve Quechua.'],0,'Present continuous passive: are being made.']];let q=pick(qs);html=qHTML(`Correct the error: ${q[0]}`,q[1],q[2],q[3],target,type)}
+ else if(type==='reportedChoose'||type==='reportedMixed'){let r=pick(reported);let opts=shuffle([r[1],r[1].replace('said that','said'),r[1].replace(' liked ',' like ').replace(' protected ',' protect ')]);html=qHTML(`Reported speech: <br><b>${r[0]}</b>`,opts,opts.indexOf(r[1]),`Correct: ${r[1]}`,target,type)}
+ else if(type==='reportedTransform'){let r=pick(reported);html=inputHTML(`Transform into reported speech: <br><b>${r[0]}</b>`,r[1],`Correct answer: ${r[1]}`,target,type)}
+ else if(type==='reportedError'){let qs=[['She said she likes traditions.',['She said she liked traditions.','She said she like traditions.','She said she has liked traditions.'],0,'Past reporting verb usually moves present simple to past simple.'],['He said that he can speak Quechua.',['He said that he could speak Quechua.','He said that he can spoke Quechua.','He said that he could spoke Quechua.'],0,'Can changes to could.']];let q=pick(qs);html=qHTML(`Correct the error: ${q[0]}`,q[1],q[2],q[3],target,type)}
+ else if(type==='adjChoose'||type==='adjMixed'){let a=pick(adjItems);let opts=shuffle([a[1],a[1].split(' ').reverse().join(' '),'spanish beautiful traditional dress','traditional dress beautiful spanish']);html=qHTML(`Choose the correct adjective order for: <br><b>${a[0]}</b>`,opts,opts.indexOf(a[1]),`Correct order: ${a[1]}`,target,type)}
+ else if(type==='adjReorder'){let a=pick(adjItems);html=inputHTML(`Put in order: <br><b>${a[0]}</b>`,a[1],`Correct answer: ${a[1]}`,target,type)}
+ else if(type==='adjError'){let qs=[['a Spanish beautiful traditional dress',['a beautiful traditional Spanish dress','a Spanish traditional beautiful dress','a dress beautiful Spanish traditional'],0,'Opinion/style normally goes before origin.'],['an old stone small monument',['a small old stone monument','an old small stone monument','a stone old small monument'],0,'Size before age/material: small old stone monument.']];let q=pick(qs);html=qHTML(`Correct the order: ${q[0]}`,q[1],q[2],q[3],target,type)}
+ $(target).innerHTML=html;}
+function qHTML(q,opts,c,exp,target,type){return `<div class="question">${q}</div>`+opts.map((o,i)=>`<button class="option" onclick="mark(${i===c}, '${exp.replace(/'/g,"\\'")}', '${target}fb'); setTimeout(()=>startDrill('${type}'),700)">${o}</button>`).join('')+`<div id="${target}fb"></div>`}
+function inputHTML(q,ans,exp,target,type){return `<div class="question">${q}</div><input id="${target}input" placeholder="Write your answer"><button class="green" onclick="mark(norm($('${target}input').value)===norm('${ans.replace(/'/g,"\\'")}'), '${exp.replace(/'/g,"\\'")}', '${target}fb'); setTimeout(()=>startDrill('${type}'),1200)">Check</button><div id="${target}fb"></div>`}
+let currentListen=null; const listenings=[
+ {script:'A young woman from Peru explains that her grandmother spoke Quechua at home. At first, she answered in Spanish, but now she writes songs in Quechua because she wants young people to feel proud of their heritage.',q:'Why does she write songs in Quechua?',opts:['To protect heritage','To forget her culture','To travel abroad'],c:0,exp:'She wants young people to feel proud of their heritage.'},
+ {script:'A guide explains that Aboriginal walking trails are used to teach visitors about land, ancestors and traditional stories. The trails are guided by members of the local community.',q:'Who guides the trails?',opts:['Local community members','Foreign tourists','Only children'],c:0,exp:'The trails are guided by members of the local community.'},
+ {script:'A teacher says that some indigenous languages are being taught at school again. The lessons were created by teachers and elders to preserve local culture.',q:'Why were the lessons created?',opts:['To preserve local culture','To sell books','To replace English'],c:0,exp:'The aim is to preserve local culture.'}
+];
+function loadListening(){currentListen=pick(listenings);$('listenScript').textContent=currentListen.script;$('listenQ').innerHTML=qHTML(currentListen.q,currentListen.opts,currentListen.c,currentListen.exp,'listenFeedback','listening');}
+function speakCurrent(){if(!currentListen)loadListening(); if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(currentListen.script);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}}
+loadListening();
+function addWriting(t){$('writingArea').value += t} function setPrompt(t){$('writingPrompt').textContent=t} function clearWriting(){$('writingArea').value='';$('writingFeedback').innerHTML=''}
+function checkWriting(){let txt=$('writingArea').value.trim(); let words=txt.split(/\s+/).filter(Boolean).length; let checks=[['120+ words',words>=120],['connector',/first of all|also|however|for example|to sum up|moreover/i.test(txt)],['culture vocabulary',/culture|heritage|tradition|indigenous|language|custom|diversity/i.test(txt)],['passive voice',/is spoken|are spoken|is celebrated|are celebrated|is protected|are protected|was created|were created|is visited|are visited/i.test(txt)],['opinion',/in my opinion|i think|i believe/i.test(txt)]]; let pts=checks.filter(x=>x[1]).length; $('writingFeedback').className='feedback '+(pts>=4?'ok':'warn'); $('writingFeedback').innerHTML=`Words: ${words}. Score: ${pts}/5<br>`+checks.map(x=>(x[1]?'✅ ':'⚠️ ')+x[0]).join('<br>'); state.score+=pts*10; state.done++; save();}
+// EXAMS
+let examPool=[];
+function makeQuestionFromType(t){ if(t==='vocab'){let w=pick(cultureWords);let opts=shuffle([w[1],...shuffle(cultureWords.filter(x=>x[1]!==w[1]).slice(0,3).map(x=>x[1]))]);return {q:`What does ${w[0]} mean?`,opts,c:opts.indexOf(w[1]),exp:`${w[0]} = ${w[1]}`}}
+ if(t==='gap'){let w=pick(cultureWords);let s=w[2].replace(new RegExp(w[0],'i'),'_____');let opts=shuffle([w[0],...shuffle(cultureWords.filter(x=>x[0]!==w[0]).slice(0,3).map(x=>x[0]))]);return {q:`Complete: ${s}`,opts,c:opts.indexOf(w[0]),exp:w[2]}}
+ if(t==='passive'){let base=[['Quechua _____ spoken in Peru.',['is','are','be','being'],0,'Quechua is spoken.'],['Languages _____ protected by communities.',['is','are','was','be'],1,'Languages are protected.'],['The monument _____ visited by tourists.',['is','are','do','has'],0,'The monument is visited.'],['The songs _____ written in Quechua.',['was','were','is','be'],1,'Songs were written.']];let q=pick(base);return {q:q[0],opts:q[1],c:q[2],exp:q[3]}}
+ if(t==='reported'){let r=pick(reported);let opts=shuffle([r[1],r[1].replace(/ liked | protected | was | could | would /,' like '),r[1].replace('said that','said to'),r[1].replace('she','I')]);return {q:`Reported speech: ${r[0]}`,opts,c:opts.indexOf(r[1]),exp:r[1]}}
+ if(t==='adj'){let a=pick(adjItems);let opts=shuffle([a[1],a[1].split(' ').reverse().join(' '),'Spanish beautiful traditional dress','traditional Spanish beautiful dress']);return {q:`Correct adjective order: ${a[0]}`,opts,c:opts.indexOf(a[1]),exp:a[1]}}
+ if(t==='reading'){let r=pick(readingTexts);let q=pick(r.qs);return {q:`READING: ${r.title}\n${r.text}\n\n${q[0]}`,opts:q[1],c:q[2],exp:q[3]}}
+ if(t==='way'){const items=cultureWords.filter(x=>x[0].includes('way')||['get across','get ahead','get away','put off','turn down','put aside','put away'].includes(x[0]));let w=pick(items);let opts=shuffle([w[1],...shuffle(cultureWords.filter(x=>x[1]!==w[1]).slice(0,3).map(x=>x[1]))]);return {q:`Meaning of ${w[0]}`,opts,c:opts.indexOf(w[1]),exp:`${w[0]} = ${w[1]}`}}
+}
+let currentExam=[],examPos=0,examCorrect=0,timerInt=null,seconds=0;
+function initExamButtons(){let html='';for(let i=0;i<20;i++)html+=`<button onclick="startExam(${i})">Exam ${i+1} · 40 Q</button>`;$('examButtons').innerHTML=html}
+function startExam(n){show('exams');$('examPanel').style.display='block';$('examTitle').textContent='Exam '+(n+1);examPos=0;examCorrect=0;seconds=0;clearInterval(timerInt);timerInt=setInterval(()=>{seconds++;$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000);let types=['vocab','gap','passive','reported','adj','reading','way'];currentExam=Array.from({length:40},(_,i)=>makeQuestionFromType(types[(i+n)%types.length]));loadExamQ()}
+function loadExamQ(){let q=currentExam[examPos];$('examProgress').textContent=`${examPos+1}/40`; $('examText').style.display='none'; let parts=q.q.split('\n'); if(q.q.startsWith('READING:')){$('examText').style.display='block';$('examText').textContent=parts.slice(0,-2).join('\n');$('examQuestion').textContent=parts[parts.length-1];}else{$('examQuestion').textContent=q.q} $('examOptions').innerHTML=q.opts.map((o,i)=>`<button class="option" onclick="answerExam(${i})">${o}</button>`).join('');$('examFeedback').innerHTML=''}
+function answerExam(i){let q=currentExam[examPos];let ok=i===q.c;state.attempts++;state.done++; if(ok){examCorrect++;state.correct++;state.streak++;state.score+=15;$('examFeedback').className='feedback ok';$('examFeedback').innerHTML='✅ Correct!'}else{state.streak=0;state.errors.push(q.exp);$('examFeedback').className='feedback ko';$('examFeedback').innerHTML='❌ '+q.exp} save();}
+function nextExamQ(){if(examPos<currentExam.length-1){examPos++;loadExamQ()}else finishExam()}
+function finishExam(){clearInterval(timerInt);let pct=Math.round(examCorrect/currentExam.length*100);$('examQuestion').innerHTML=`🏁 Exam finished: ${examCorrect}/40 (${pct}%)`; $('examOptions').innerHTML=''; $('examFeedback').className='feedback '+(pct>=85?'ok':'warn'); $('examFeedback').innerHTML=pct>=85?'Excelente. Nivel examen alto.':'Hay que repetir errores y volver a intentarlo.';}
+initExamButtons();updateStats();
+</script>
+</body>
+</html>
